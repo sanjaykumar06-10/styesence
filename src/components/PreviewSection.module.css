@@ -1,0 +1,93 @@
+.container {
+    padding: 8rem 2rem;
+    background: var(--bg-black);
+    position: relative;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.header h2 {
+    font-size: 3rem;
+    color: white;
+    margin-bottom: 1rem;
+}
+
+.header p {
+    color: var(--text-gray);
+    font-size: 1.2rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    height: 450px;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    border: 1px solid var(--glass-border);
+    transition: all 0.4s ease;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: var(--accent-neon-purple);
+    box-shadow: 0 10px 40px rgba(176, 38, 255, 0.3);
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem;
+    background: linear-gradient(to top, black, transparent);
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.card:hover .overlay {
+    transform: translateY(0);
+}
+
+.matchBadge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--accent-electric-blue);
+    color: black;
+    font-weight: 700;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+}
+
+.title {
+    font-size: 1.5rem;
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+.tags {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.tag {
+    font-size: 0.8rem;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    color: white;
+}
