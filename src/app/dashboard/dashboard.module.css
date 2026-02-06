@@ -56,29 +56,41 @@
     margin-top: 0.2rem;
 }
 
-.splineArea {
-    width: 100%;
-    height: 45vh;
-    /* Desktop height */
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 5;
+/* Floating Assistant (Right Side) */
+.floatingAssistant {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 25vw;
+    /* Scalable width */
+    height: 50vh;
+    /* 40-50% height */
+    z-index: 50;
+    pointer-events: none;
+    /* Let clicks pass through empty space */
 }
 
 .splineWrapper {
     width: 100%;
     height: 100%;
-    position: absolute;
-    top: 0;
-    left: 0;
+    position: relative;
+    /* Interactive part if needed */
+    pointer-events: auto;
+}
+
+/* Hide Spline Logo/Watermark */
+.splineWrapper a {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
 }
 
 .chatArea {
     flex: 1;
-    height: 55vh;
-    /* Remaining height */
+    height: auto;
+    /* Take full available space */
     padding: 1rem 2rem;
     overflow-y: auto;
     display: flex;
@@ -87,18 +99,35 @@
     scroll-behavior: smooth;
     max-width: 900px;
     margin: 0 auto;
+    /* Center alignment */
     width: 100%;
-    background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.5));
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    background: transparent;
+    /* Ensure padding so messages don't hit the bot on right */
+    padding-right: 5rem;
+}
+
+@media (max-width: 1200px) {
+    .floatingAssistant {
+        width: 35vw;
+    }
 }
 
 @media (max-width: 768px) {
-    .splineArea {
+    .floatingAssistant {
+        width: 40vw;
         height: 30vh;
+        top: auto;
+        bottom: 100px;
+        /* Above input area */
+        right: 0;
+        transform: none;
     }
 
     .chatArea {
-        height: 70vh;
+        padding-right: 1rem;
+        /* Reset padding */
+        padding-bottom: 35vh;
+        /* Space for bot */
     }
 }
 

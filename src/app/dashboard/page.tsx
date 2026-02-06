@@ -114,8 +114,9 @@ export default function DashboardPage() {
                 <p className={styles.subtitle}>Your personal fashion assistant</p>
             </header>
 
-            {/* AI Avatar Hero Section */}
-            <div className={styles.splineArea}>
+
+            {/* Floating 3D Assistant (Fixed Position) */}
+            <div className={styles.floatingAssistant}>
                 <div className={styles.splineWrapper}>
                     <AiAvatar isThinking={isTyping} />
                 </div>

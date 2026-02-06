@@ -121,6 +121,72 @@
     box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
 }
 
+/* Robot Container */
+.robotContainer {
+    position: fixed;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 250px;
+    height: 250px;
+    z-index: 50;
+    cursor: pointer;
+    background: radial-gradient(circle, rgba(176, 38, 255, 0.2), transparent 70%);
+    border-radius: 50%;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.robotContainer:hover {
+    transform: translateY(-55%) scale(1.05);
+    box-shadow: 0 0 40px rgba(176, 38, 255, 0.3);
+}
+
+/* Chat Welcome Bubble */
+.chatBubble {
+    position: absolute;
+    right: 110%;
+    /* To the left of the robot */
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(176, 38, 255, 0.3);
+    padding: 1.5rem;
+    border-radius: 20px;
+    border-bottom-right-radius: 4px;
+    width: 280px;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+    /* Initially non-interactive */
+}
+
+.chatBubble.active {
+    pointer-events: auto;
+}
+
+.chatText {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+}
+
+.chatBtn {
+    background: var(--accent-neon-purple);
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 0.8rem;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.chatBtn:hover {
+    box-shadow: 0 0 15px var(--accent-neon-purple);
+}
+
 @media (max-width: 900px) {
     .contentWrapper {
         grid-template-columns: 1fr;

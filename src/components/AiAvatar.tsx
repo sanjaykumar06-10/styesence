@@ -16,7 +16,7 @@ export default function AiAvatar({ isThinking }: AiAvatarProps) {
             }}
             transition={{ duration: 0.5 }}
         >
-            <Spline scene="https://prod.spline.design/DNjl6L33lGsKvNNn/scene.splinecode" />
+            <Spline scene="https://prod.spline.design/6A37dqpcG790uOlp/scene.splinecode" />
 
             {/* Thinking Pulse Overlay */}
             {isThinking && (
